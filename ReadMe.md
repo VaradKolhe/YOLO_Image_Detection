@@ -1,171 +1,165 @@
-YOLOv8 Object Detection, Segmentation and Classification Project
+# 🚀 YOLOv8 Object Detection, Segmentation & Classification Project
 
-Overview
+## 📌 Overview
+This project demonstrates the implementation of **YOLOv8** for three major computer vision tasks:
+- **Object Detection**
+- **Instance Segmentation**
+- **Image Classification**
 
-This project demonstrates the implementation of YOLOv8 for three major computer vision tasks: Object Detection, Instance Segmentation, and Image Classification. The project includes dataset preparation, model training, validation, testing, visualization, fine-tuning, and model export. The entire project was implemented using Google Colab with GPU support.
+It covers dataset preparation, model training, validation, testing, visualization, fine-tuning, and model export. The entire workflow was implemented in **Google Colab with GPU acceleration**.
 
-Project Objectives
+---
 
-The objectives of this project are:
+## 🎯 Project Objectives
+- Set up a deep learning environment in Google Colab  
+- Train YOLOv8 models on standard datasets  
+- Perform detection, segmentation, and classification tasks  
+- Evaluate performance using **Precision, Recall, and mAP**  
+- Visualize training results and predictions  
+- Export trained models for deployment  
+- Compare performance across YOLOv8 variants  
 
-Set up a deep learning environment in Google Colab
-Train YOLOv8 models on a standard dataset
-Perform object detection, segmentation, and classification
-Evaluate model performance using metrics such as Precision, Recall, and mAP
-Visualize training results and prediction outputs
-Export trained models for deployment
-Compare performance of different YOLOv8 models
-Dataset
+---
 
-Dataset used in this project: COCO 2017 Dataset (COCO128 subset)
+## 📂 Dataset
+The project uses subsets of the **COCO 2017 Dataset** and MNIST:
 
-The COCO dataset is a large-scale object detection, segmentation, and captioning dataset. It contains multiple object categories such as people, vehicles, animals, and everyday objects with bounding box and segmentation annotations.
+| Task                | Dataset         | Config File         |
+|---------------------|-----------------|---------------------|
+| Object Detection    | COCO128         | `coco128.yaml`      |
+| Instance Segmentation | COCO128       | `coco128-seg.yaml`  |
+| Image Classification | MNIST160       | -                   |
 
-Datasets used:
+---
 
-coco128.yaml → Object Detection
-coco128-seg.yaml → Instance Segmentation
-mnist160 → Image Classification
-Models Used
+## 🧠 Models Used
+YOLOv8 variants applied for different tasks:
 
-This project uses multiple YOLOv8 model variants for different tasks:
+| Task              | Model        |
+|-------------------|--------------|
+| Object Detection  | YOLOv8n      |
+| Segmentation      | YOLOv8n-seg  |
+| Classification    | YOLOv8n-cls  |
 
-Task	Model
-Object Detection	YOLOv8n
-Instance Segmentation	YOLOv8n-seg
-Image Classification	YOLOv8n-cls
+All models share the same backbone but differ in task-specific heads.
 
-These models share the same backbone network but have different task-specific heads.
+---
 
-Project Workflow
+## 🔄 Project Workflow
 
-Environment Setup
-↓
-Dataset Preparation
-↓
-Object Detection Training
-↓
-Segmentation Training
-↓
-Classification Training
-↓
-Model Validation
-↓
-Prediction / Testing
-↓
-Visualization
-↓
-Fine Tuning
-↓
-Model Export
+Environment Setup → Dataset Preparation → Detection Training → Segmentation Training → Classification Training → Validation → Prediction → Visualization → Fine-Tuning → Model Export
 
-Environment Setup
 
-The project was executed in Google Colab to avoid local environment issues and to use GPU acceleration.
+---
 
+## ⚙️ Environment Setup
+Executed in **Google Colab** with GPU support.  
 Required libraries:
+- `torch`, `torchvision`
+- `ultralytics`
+- `opencv-python`
+- `matplotlib`, `pandas`, `seaborn`
 
-torch
-torchvision
-ultralytics
-opencv-python
-matplotlib
-pandas
-seaborn
+---
 
-GPU acceleration was enabled for faster training.
+## 🏋️ Model Training
+Training configuration:
 
-Model Training
+| Parameter     | Value          |
+|---------------|----------------|
+| Image Size    | 640            |
+| Batch Size    | 16             |
+| Epochs        | 10–20          |
+| Optimizer     | Adam / SGD     |
+| Learning Rate | 0.001          |
 
-The models were trained using the following configuration:
+Generated outputs:
+- Loss curves  
+- Precision-Recall curves  
+- Confusion matrix  
+- mAP scores  
 
-Parameter	Value
-Image Size	640
-Batch Size	16
-Epochs	10–20
-Optimizer	Adam / SGD
-Learning Rate	0.001
+---
 
-Training generated:
+## 📊 Evaluation Metrics
+- **Precision**  
+- **Recall**  
+- **Mean Average Precision (mAP)**  
+- **Confusion Matrix**  
+- **Loss Curves**
 
-Loss curves
-Precision-Recall curves
-Confusion matrix
-mAP scores
-Model Evaluation Metrics
+These metrics provide a comprehensive view of model accuracy and robustness.
 
-The following metrics were used to evaluate model performance:
+---
 
-Precision
-Recall
-Mean Average Precision (mAP)
-Confusion Matrix
-Loss Curves
+## 🎨 Visualization
+- Detection outputs with bounding boxes  
+- Segmentation masks  
+- Training loss graphs  
+- Confusion matrices  
+- Precision-Recall curves  
 
-These metrics help determine the accuracy and performance of the model.
+---
 
-Visualization
+## 💾 Model Saving & Export
+Models saved automatically after training:
 
-The following outputs were visualized during the project:
+- `runs/detect/.../best.pt`  
+- `runs/segment/.../best.pt`  
+- `runs/classify/.../best.pt`  
 
-Detection output images with bounding boxes
-Segmentation masks
-Training loss graphs
-Confusion matrix
-Precision-Recall curves
+Export formats:
+- **ONNX**
+- **TorchScript**
 
-Visualization helps in understanding model predictions and training performance.
+---
 
-Model Saving and Export
+## 📈 Results Summary
+| Task          | Model        | Dataset   | Performance        |
+|---------------|--------------|-----------|--------------------|
+| Detection     | YOLOv8n      | COCO128   | Good               |
+| Segmentation  | YOLOv8n-seg  | COCO128   | Good               |
+| Classification| YOLOv8n-cls  | MNIST     | Very High Accuracy |
 
-Trained models were automatically saved after training:
+- Detection & segmentation required more computation  
+- Classification trained faster and achieved higher accuracy  
 
-runs/detect/.../best.pt
-runs/segment/.../best.pt
-runs/classify/.../best.pt
+---
 
-Models were also exported into deployment formats such as:
+## 🌍 Applications
+Potential real-world use cases:
+- Smart surveillance systems  
+- Traffic monitoring  
+- Autonomous vehicles  
+- Retail analytics  
+- Medical image analysis  
+- Industrial automation  
+- Object tracking systems  
 
-ONNX
-TorchScript
-Results Summary
-Task	Model	Dataset	Performance
-Detection	YOLOv8n	COCO128	Good
-Segmentation	YOLOv8n-seg	COCO128	Good
-Classification	YOLOv8n-cls	MNIST	Very High Accuracy
+---
 
-Detection and segmentation required more computation, while classification trained faster and achieved higher accuracy.
+## ✅ Conclusion
+This project successfully demonstrates YOLOv8’s flexibility across **object detection, segmentation, and classification**.  
+The results confirm YOLOv8 as an efficient framework for multi-task computer vision applications.
 
-Applications
+---
 
-This project can be used in real-world applications such as:
+## ▶️ How to Run
+1. Open the notebook in Google Colab  
+2. Install required libraries  
+3. Download datasets  
+4. Train detection model  
+5. Train segmentation model  
+6. Train classification model  
+7. Run validation  
+8. Run predictions  
+9. Visualize results  
+10. Export models  
 
-Smart surveillance systems
-Traffic monitoring
-Autonomous vehicles
-Retail analytics
-Medical image analysis
-Industrial automation
-Object tracking systems
-Conclusion
+---
 
-This project successfully demonstrated the implementation of YOLOv8 for object detection, instance segmentation, and image classification. The models were trained on standard datasets and evaluated using multiple performance metrics. The results show that YOLOv8 is an efficient and flexible framework for performing multiple computer vision tasks using a single architecture.
-
-How to Run the Project
-Open the notebook in Google Colab
-Install required libraries
-Download dataset
-Train detection model
-Train segmentation model
-Train classification model
-Run validation
-Run prediction
-Visualize results
-Export models
-
-Author
-
-Student Name: Varad Kolhe
-PRN : 202301040150
-Course: Deep Learning
-Instructor: Dr. Dipti Ghusse
+## 👨‍🎓 Author
+**Student Name:** Varad Kolhe  
+**PRN:** 202301040150  
+**Course:** Deep Learning  
+**Instructor:** Dr. Dipti Ghusse  
